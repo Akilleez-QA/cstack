@@ -395,7 +395,7 @@ The SQLite approval store shall give cores a reader with no write path, let a co
 
 ### CS-REQ-056 — Scheduled approvals
 
-`tools/scheduled_approvals.py` shall list every ask with no recorded answer under a state root, record the owner's yes or no as exactly one ApprovalRecord bound to the digest the owner saw, refuse a digest mismatch, report a broken chain as a problem instead of an ask, read ledgers read-only, show at most five items in its brief, and prevent bot-written text from faking items.
+`tools/scheduled_approvals.py` shall list every ask with no recorded answer under a state root, record the owner's yes or no as exactly one ApprovalRecord bound to the digest the owner saw, refuse a digest mismatch, report a broken chain as a problem instead of an ask, read ledgers read-only, show at most five items in its brief, and prevent bot-written text from faking items. It shall discover both the configured witnessed node log and per-domain witnessed logs for configured bots, including when no aggregate node log exists. Each domain file shall match its configured writer and expected stream; physical-file histories shall remain separate, ambiguous pending decisions shall be refused, and a broken file shall not hide intact files' asks.
 
 - Rationale: the owner answers from a short, trustworthy list.
 - Derivation: `tools/scheduled_approvals.py`

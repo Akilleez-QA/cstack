@@ -52,7 +52,7 @@ seq  kind      what                          hash          prior
 
 The phases come from [POODO](https://github.com/Akilleez-QA/poodo), a reasoning method in the style of the OODA loop (observe, orient, decide, act) with a step in front: *pontificate* (frame the problem), *observe*, *orient*, *decide*, then *orchestrate* (carry out the calls). To move to the next phase the agent sends a short checkpoint: its rationale, the sources it read and the options it weighed. (In the example they are pre-written in the JSON file.) A call can run only in the last phase, and only after its expected result is on record.
 
-When a bot runs over MCP instead, its `execute` call returns `approval_pending` at once, without dispatching. Your answer is recorded in an approval store under the bot's state directory, from your own shell, never from the bot's process; the agent then calls `execute` again. See [approve ask calls](docs/guides/how-to/approve-asks.md), including a current limitation of the answering tool.
+When a bot runs over MCP instead, its `execute` call returns `approval_pending` at once, without dispatching. Your answer is recorded in an approval store under the bot's state directory, from your own shell, never from the bot's process; the agent then calls `execute` again. See [approve ask calls](docs/guides/how-to/approve-asks.md).
 
 ## How it works
 
@@ -153,7 +153,6 @@ It ends with `"assessment": "candidate_passed"` and a receipt naming the compile
 - The bundled tools are read-only calculations and checks. Tools with outside effects, such as sending email, are yours to add: as a Foundation, or as an external MCP tool server through `adapters/mcp_stdio_client.py`.
 - Workcells and Foundations run as child processes with deadlines and output limits. Neither is an OS sandbox for hostile code.
 - The ledger is written on one machine. A compromised machine can rewrite its own ledger before anyone else sees it; it is not an independent witness. `cstack init`'s two witness keys live on the same machine; see [witnesses](docs/guides/how-to/set-up.md#witnesses).
-- `tools/scheduled_approvals.py`, the owner's tool for answering a bot's asks, doesn't yet find asks in the per-domain ledger files that MCP sessions write. See [approve ask calls](docs/guides/how-to/approve-asks.md#answer-a-bots-asks).
 - A forge goal runs one model at a time. EndoForge's parallel coding agents and its caching are not wired in yet.
 - Results are observations, not engineering, safety or compliance approvals. See [limitations](docs/guides/explanation/limitations.md).
 

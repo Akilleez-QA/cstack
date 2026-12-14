@@ -3,40 +3,40 @@
  "license": "GPL-3.0-only",
  "files": {
   ".claude/agents/archivist.md": {
-   "sha256": "82db8b6d8c999b7ffe77b93c801030de5443dc2334c28a87e234d0600af3a0fb",
-   "bytes": 7501
+   "sha256": "c5cf32273cba0c317551c982013fb2a17f3a4385a08af5d7c4dd0b486322058a",
+   "bytes": 7509
   },
   ".claude/agents/chief.md": {
-   "sha256": "8fffe8c754de5b169e771a734954b76dd39b00b9d8393c643b042e6eac9c90f2",
-   "bytes": 10026
+   "sha256": "5d64d439f1dfcd48002d7112baa379cc3af7958b7351a42156216affa5465755",
+   "bytes": 10034
   },
   ".claude/agents/keeper.md": {
-   "sha256": "58bc74b2823b2fa7e40d748afcdc1de5972b9da4073c89d46e14cc05cd4ac1f1",
-   "bytes": 7544
+   "sha256": "ab0df31ce3c0e4ba8c4d538d3e345829fcf36fb576d1d590a110b92d5a531f8c",
+   "bytes": 7552
   },
   ".claude/agents/lab.md": {
-   "sha256": "964692c07e737217769ea9dbbec064c59e57cf3c75e9042821e8d45f0cc59199",
-   "bytes": 8270
+   "sha256": "4402d5cdbb1a3321f2645af8498a25643c07d354b6e36f8a8f01053bd5fba98e",
+   "bytes": 8278
   },
   ".claude/agents/oracle.md": {
-   "sha256": "dcf6a177a146fa008413e6cdc313affc93e648d05806deeba88e44ab46ff974c",
-   "bytes": 8133
+   "sha256": "d4427f1246de02083060c831c84173ddc2a80c840d9fa997e6825a0cdb5d3c69",
+   "bytes": 8141
   },
   ".claude/agents/sage.md": {
-   "sha256": "e675649139a4583cd9264d25baa79c39fe56c0321b0723ce8975139184d326e4",
-   "bytes": 7199
+   "sha256": "acfd3ae8f1e4597013b8be8dd2c961de8e329d7f5a7ce9438b33656acb64cfa2",
+   "bytes": 7207
   },
   ".claude/agents/scribe.md": {
-   "sha256": "00771ff1c4b91b126206ad49ab226aa710ff33fd7da879344481b4725132be9b",
-   "bytes": 7732
+   "sha256": "0eefd1f751637ad9fd89593689acd7e222c0ad1206884a367762344499924174",
+   "bytes": 7740
   },
   ".claude/agents/smith.md": {
-   "sha256": "cbb8f236d4495446418c4ab0613ac4aa02b3256685aac7962f45e8daafc12839",
-   "bytes": 7446
+   "sha256": "304f118c1bbe0f7bad3d44405e973ee5f9235eadbd6d68164897db01d0581a5f",
+   "bytes": 7454
   },
   ".claude/agents/warden.md": {
-   "sha256": "afa9387da9f687457e41125024988799ce877b7dcef0f3c6b1f413b86f1b88cc",
-   "bytes": 8372
+   "sha256": "6b61fb895b2f065bd99e6ece365de54f5de3a85068a45d45b39a7eb1325a6709",
+   "bytes": 8380
   },
   ".gitattributes": {
    "sha256": "8bb6e0e82f3ee3e0cf6aec0ea331f8197e19a91cdc98103e0cfa2c904b817bf9",
@@ -111,8 +111,8 @@
    "bytes": 1183
   },
   "README.md": {
-   "sha256": "75cd2ad52f8185d762610fd51d1c4e9f4130dde437c9c2b332934b44e1aeaa04",
-   "bytes": 17147
+   "sha256": "48004cbe14bc3de49da5e8007071c6055ef8ea61890bcf166b1e1e1f8da65233",
+   "bytes": 16856
   },
   "SECURITY.md": {
    "sha256": "ca32c78d9c9402d31cfac4538c20ddbc9e689f9ce6ecec40fd7535e651edba65",
@@ -183,8 +183,8 @@
    "bytes": 5246
   },
   "adapters/aor_registry.py": {
-   "sha256": "404d62afd6ec157b0000515369824343b8257de4bdda03266e948d96990bebd5",
-   "bytes": 6137
+   "sha256": "cc2d9cd3c93cb34abeebcd15636183c52b028b46a7b32922962ce42587a68ab4",
+   "bytes": 6136
   },
   "adapters/aor_session.py": {
    "sha256": "facff6b954394fda2eab4cf391a0764bec3fa5593dae3712398ace651cbbdf03",
@@ -463,8 +463,8 @@
    "bytes": 2141
   },
   "agents/templates/assistant.md": {
-   "sha256": "83bd0d87901a43b4a1116bdc059a0c377c0697457bc0f367b44610a42cacd3fc",
-   "bytes": 1785
+   "sha256": "6b762d3d4d9be0d041fd0413a7aaca58623cad47e5cde62087613d3330e5e4fe",
+   "bytes": 1766
   },
   "agents/templates/domain-specialist.md": {
    "sha256": "cd804c61aedb0c4a5fb0867cb47d096f6c0545c2b25acbea72b2c18173cd90e0",
@@ -495,8 +495,8 @@
    "bytes": 1346
   },
   "aors/fleet.json": {
-   "sha256": "1310fb22be3290f7b91b8f6b23ce8783076f14c3e7493c968afec586d848873a",
-   "bytes": 5889
+   "sha256": "8253f874d04a4c626e04cde0c94daf58d308bd3c34d0f5136203c9ca8d632d63",
+   "bytes": 5969
   },
   "bootstrap.py": {
    "sha256": "10e9324e0cb65b82647a4951b6d64a37bf3d1e69814025862dd11d58016bfa1c",
@@ -603,8 +603,8 @@
    "bytes": 7304
   },
   "docs/architecture/architecture.md": {
-   "sha256": "b9bf75abb0e103079077233e266435badf33df6898280438a1589f75d38a7369",
-   "bytes": 24142
+   "sha256": "113e0f1bfd43fc576952827bb5cd926008bdcd587c751a6cb07c15201f09f7e2",
+   "bytes": 24261
   },
   "docs/assurance/assurance-record.md": {
    "sha256": "125c34adde85a2d1e2ffecc200fdc6836d1a694e7d7e09cb15505930323cdd00",
@@ -643,8 +643,8 @@
    "bytes": 9984
   },
   "docs/guides/explanation/starter-agents.md": {
-   "sha256": "d8dd4e95440680d7d3ba8b1e2a39a1c2f72b47486f204e39e716a6d2395ed7c4",
-   "bytes": 7529
+   "sha256": "522512a35bfd9a1573dbc14a7e06f34393c9c5fe9ffc0ca3d9b0c34ae45e5c25",
+   "bytes": 7864
   },
   "docs/guides/how-to/README.md": {
    "sha256": "6890089d7cad4f4a85591c471e052d42f8648cbead70cadca522718f7a301ac7",
@@ -655,16 +655,16 @@
    "bytes": 2248
   },
   "docs/guides/how-to/approve-asks.md": {
-   "sha256": "252efe237343b8fde77f429587e2df1185ead8e291cc948245656cf3dcd8a28b",
-   "bytes": 4667
+   "sha256": "6cca50c43adbdeb8b83a18966a07647954bd85d2a79041f96df5735b59713346",
+   "bytes": 4741
   },
   "docs/guides/how-to/define-bots.md": {
    "sha256": "2290b6a04cf20bb1a461f6c2f729848694f4ba2948d5fd636dc54bb414d604d1",
    "bytes": 2904
   },
   "docs/guides/how-to/merge-train.md": {
-   "sha256": "57f342c9540af29378026196cdd67bd918a0aeff1c35e02d7fef2acdda95350f",
-   "bytes": 3363
+   "sha256": "94175a7fd6d61eb672cd1b2455b9491f1f61543523db8e625bdf6327bb01686b",
+   "bytes": 3765
   },
   "docs/guides/how-to/repin-endoforge.md": {
    "sha256": "36fd284348130c8920f637f3e4c4256e1e999e3684b5164cc67904cfc9dffa2e",
@@ -739,8 +739,8 @@
    "bytes": 5760
   },
   "docs/requirements/requirements.md": {
-   "sha256": "d52dec2a3dd9eeb3c7c4a7cfba034be04cbb449d4babeac37115963171828240",
-   "bytes": 61587
+   "sha256": "0b0ad9c310e23edf0e3ffbaba21d0c44b82eef4e25f0086abdc74bb6a533b52f",
+   "bytes": 61958
   },
   "docs/rules/no-comments.md": {
    "sha256": "cd0aac16b8119228bb5b7e79d38e71ddcc430679916a9f7080d7b3bd88fb4a90",
@@ -847,8 +847,8 @@
    "bytes": 9725
   },
   "docs/verification/verification-matrix.md": {
-   "sha256": "6fca8fe82e853d3ccb71f7ae53c589568d844e5bfa5981f4eb04df4bd412c728",
-   "bytes": 26698
+   "sha256": "fae2325b6c3ed2d72a8e361252114f82e4aea9bd070c6689565ea439d78f8e5d",
+   "bytes": 27007
   },
   "docs/verification/wiring-acceptance.md": {
    "sha256": "a063e0580bf60ca41b37d473f1df7989b12c7e0aa915cecef30b916a4c4720d8",
@@ -2323,20 +2323,20 @@
    "bytes": 8697
   },
   "tests/test_agent_definitions.py": {
-   "sha256": "7a221968637a4744029c475e8a8df839ca92df19a3075fd291cb6fc041748e65",
-   "bytes": 12563
+   "sha256": "dba6db788ae5fe7a30f85da4b33247567277279b227fd199446abdd23ff8d6f9",
+   "bytes": 12794
   },
   "tests/test_agent_guard.py": {
-   "sha256": "d5ce6253a989cde822da9e4d2077e9f41bd62873c9a1beddbe7f251fe9e4e88d",
-   "bytes": 5555
+   "sha256": "b92cbcf6cd2f28333dfd7a7aabade5751e8a32b32c0e44d477950471f2b2b499",
+   "bytes": 6157
   },
   "tests/test_agent_profiles.py": {
    "sha256": "81dc11eb1d312c5361150657e49f1e2e2acba7393652f3fcb442c16f6542048f",
    "bytes": 7932
   },
   "tests/test_aor_registry.py": {
-   "sha256": "74450ac86315db0f02da136c3e68ffceef6a73d55d6748b4c4ab20b53678cda3",
-   "bytes": 3948
+   "sha256": "c9116963cf3149ab99fcd6d11ae68e7824679fd705807e00f6c2f23df52ecb1b",
+   "bytes": 4236
   },
   "tests/test_aor_session.py": {
    "sha256": "118ed9f971b83fbe0a76cabb9fa560ea4aae8d6f45a8e12c182165ab0c4c69c0",
@@ -2519,8 +2519,8 @@
    "bytes": 5223
   },
   "tests/test_mcp_driving_adapter.py": {
-   "sha256": "f1445aac99c7a386c3d353fb8716ef06eb7f7877e33900f1839d710c865b9772",
-   "bytes": 11778
+   "sha256": "7774d220237d573d5f16fbff9a82e71b44df747cc7d18827a3519b42db82b42b",
+   "bytes": 13473
   },
   "tests/test_mcp_stdio_client.py": {
    "sha256": "f4a362be20e12fcc20d05942a7f4cbcd6126a22017f48b20e13effc696bae613",
@@ -2539,8 +2539,8 @@
    "bytes": 8469
   },
   "tests/test_merge_train.py": {
-   "sha256": "e8049e3b8569dddfb59d6f38b08db9ccbd986c4c2eb259d60912fe2d8e2abce8",
-   "bytes": 1432
+   "sha256": "0ad661bae35b5c89d0caa966f606483031101bc0c9603fe4df506b1a2c672d65",
+   "bytes": 3903
   },
   "tests/test_pin_endoforge_tool.py": {
    "sha256": "f3bf5d0e1f219c91c08f80e09d9c202cdf00a12fc47cafc5dbad3e0bdf32d6d4",
@@ -2591,8 +2591,8 @@
    "bytes": 29589
   },
   "tests/test_scheduled_approvals.py": {
-   "sha256": "58e3c0c50b1ae08ebb9ce113aa8523a87dc74f8da091a9462e3897c2b8fa7a38",
-   "bytes": 17207
+   "sha256": "306b10a9799ac7c925b027b4bf100e213c0e46182a52dd0d337ce665d71d84c2",
+   "bytes": 20978
   },
   "tests/test_shipped_examples.py": {
    "sha256": "ca2c592dcf8c6707b49fd94371f2af5586fadb570157e3c0d14f65ed96b74784",
@@ -2647,8 +2647,8 @@
    "bytes": 5383
   },
   "tools/agent_profiles.py": {
-   "sha256": "52fa757a524dd19f52f3775ef45a4a818cfb15806ba29cbf356c00689f108b1b",
-   "bytes": 24883
+   "sha256": "2024e0f6e8fd0814a6dcd42f596f74b56381a4808f65fb7544afe90a374bf6df",
+   "bytes": 24892
   },
   "tools/build_export_manifest.py": {
    "sha256": "2a520f68df01b2758e8751d50989486f0195bac8886a9a6766efca56d363f87c",
@@ -2707,8 +2707,8 @@
    "bytes": 16050
   },
   "tools/generate_aors.py": {
-   "sha256": "074408a18c9ae94751b4693bd58cf82e784e2c84a4af75be9ee6977c710c382e",
-   "bytes": 5253
+   "sha256": "694bfc3f6bf3abbc5374fb3f7307aa4325c38bd3e582e9b0a2201df7cdcccc3c",
+   "bytes": 5445
   },
   "tools/intent_vectors.py": {
    "sha256": "ffc40547d0a2c7c5e334142d8b45e20124bd38b51d23e65d3ea33ea06ed7e37c",
@@ -2723,8 +2723,8 @@
    "bytes": 1529
   },
   "tools/merge_train.py": {
-   "sha256": "f8dbc79e9825210dad0f31b64a3da827661a33b0dec1e3a3e0df47c70d15ef66",
-   "bytes": 9762
+   "sha256": "e6c94c09dbcd8514fc639b69a4873fe4e6d14ecf902548d7dce707c721dd1134",
+   "bytes": 11162
   },
   "tools/pin_endoforge.py": {
    "sha256": "5629a42f15e26b3c842ffe96c0eb671f0681871b24a8f21178c3381819c66da0",
@@ -2743,8 +2743,8 @@
    "bytes": 25558
   },
   "tools/scheduled_approvals.py": {
-   "sha256": "bf19e7b18ae091f167ae6bc6be55e1c761138152e0b124a50b159ba7136d64da",
-   "bytes": 21509
+   "sha256": "a05756e1be40a3d06d3bf8bff55177a3066d50689a3ce65a084262b5b1c9dba7",
+   "bytes": 23147
   },
   "tools/snapshot_step.py": {
    "sha256": "4e7c667af8a1cdbb35ddf7885835754c620bc0ef6dd098d00102b181689806ed",

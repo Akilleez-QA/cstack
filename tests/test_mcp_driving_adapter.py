@@ -196,6 +196,29 @@ class GoalTests(McpCase):
         self.assertTrue(server.call("execute", domain=DOMAIN, decision_id=decision["decision_id"])[1])
 
     @unittest.skipUnless(HAVE_CRYPTO, NO_CRYPTO)
+    def test_witnessed_ask_is_discovered_and_answered_by_host_cli(self):
+        configured_log = write_witnessed_config(self.state)
+        server = self.launch(write_fleet(self.dir, alpha_read="ask"))
+        _, decision = server.to_execute()
+        self.assertEqual(server.ok("execute", domain=DOMAIN, decision_id=decision["decision_id"])["status"],
+                         "approval_pending")
+        owner_cli = [sys.executable, "-B", str(ROOT / "tools/scheduled_approvals.py")]
+        pending = subprocess.run([*owner_cli, "pending", "--state-root", str(self.state), "--json"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=30)
+        self.assertEqual(pending.returncode, 0, pending.stderr)
+        result = json.loads(pending.stdout)
+        self.assertEqual(result["problems"], [])
+        self.assertEqual([i["request_sha256"] for i in result["pending"]], [decision["request_sha256"]])
+        self.assertFalse(configured_log.exists())
+        answered = subprocess.run([*owner_cli, "answer", decision["decision_id"], "yes", "--state-root",
+                                   str(self.state), "--sha256", decision["request_sha256"]],
+                                  cwd=ROOT, capture_output=True, text=True, timeout=30)
+        self.assertEqual(answered.returncode, 0, answered.stderr)
+        executed = server.ok("execute", domain=DOMAIN, decision_id=decision["decision_id"])
+        self.assertEqual((executed["status"], SAMPLE.reading(executed["outcome"])), ("executed", SAMPLE.value))
+        self.assertTrue(server.call("execute", domain=DOMAIN, decision_id=decision["decision_id"])[1])
+
+    @unittest.skipUnless(HAVE_CRYPTO, NO_CRYPTO)
     def test_witnessed_ledger_survives_restart_and_a_tampered_log_stops_the_launcher(self):
         configured_log = write_witnessed_config(self.state)
         log = configured_log.with_suffix("") / "alpha" / f"{DOMAIN}.jsonl"
