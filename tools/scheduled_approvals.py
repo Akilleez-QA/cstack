@@ -9,7 +9,8 @@ exactly one ApprovalRecord through ApprovalWriter (approver `owner-via-approver`
     scheduled_approvals.py answer  DECISION_ID yes|no --sha256 HEX --state-root DIR [--ttl 3600] [--bot SLUG]
 
 Ledgers read: `<state_root>/<bot>/*.ledger.db` (DurableLedger SQLite, opened read-only), `<state_root>/<bot>/
-*.ledger.json` (MemoryLedger-shaped exports), and the ADR 004 node log named by `<state_root>/ledger.json`
+*.ledger.json` (MemoryLedger-shaped exports), the ADR 004 node log named by `<state_root>/ledger.json`,
+and its configured bots' per-domain `<log-without-suffix>/<bot>/*.jsonl` files
 (verified with adapters, which needs `cryptography`; POODO events in `body.event_json`, legacy
 `body.event` accepted only without it). Every POODO event chain is re-verified; a broken
 ledger is reported and none of its asks can be answered. Answers go to `<state_root>/approvals.db`.
@@ -104,22 +105,27 @@ def hmi_ledger():
     return lib
 
 
-def read_witnessed(state_root):
+def read_witnessed(state_root, path=None, bot_slug=None):
     """{(bot, stream): [(event, ts)]} from the ADR 004 node log, verified in full by the HMI ledger library.
 
     #25 named streams: one writer holds one POODO chain per stream (body.stream, "<bot>.<domain>"), so events are
     grouped by stream before their chains are checked. An entry with no stream (before streams) is stream None."""
     lib = hmi_ledger()
     config = json.loads((state_root / "ledger.json").read_text())
+    path = path if path is not None else state_root / config["log"]
     try:
-        log = lib.Log(str(state_root / config["log"]), config.get("node", socket.gethostname()), lib.load_roster(state_root / config["roster"]))
+        log = lib.Log(str(path), config.get("node", socket.gethostname()), lib.load_roster(state_root / config["roster"]))
     except lib.LedgerError as error:
         raise ContractError(f"Witnessed node log failed verification: {error}") from None
     found = {}
     for bot, writer in config["writers"].items():
+        if bot_slug is not None and bot != bot_slug:
+            continue
         streams = {}
         try:
             for e in log.entries:
+                if bot_slug is not None and e["writer"] != writer["writer"]:
+                    raise ContractError(f"node seq {e['seq']}: writer does not match the configured bot")
                 body = e.get("body")
                 if e["writer"] != writer["writer"] or type(body) is not dict or \
                         not ("event_json" in body or "event" in body):
@@ -127,6 +133,8 @@ def read_witnessed(state_root):
                 stream = body.get("stream")
                 if stream is not None and type(stream) is not str:
                     raise ContractError(f"node seq {e['seq']}: stream is not a string")
+                if bot_slug is not None and stream != f"{bot}.{path.stem}":
+                    raise ContractError(f"node seq {e['seq']}: stream does not match the domain log path")
                 streams.setdefault(stream, []).append((node_event(body, e["seq"]), e["ts"]))
         except ContractError as error:
             streams = {None: error}
@@ -177,19 +185,32 @@ def ledgers(state_root):
             except (ContractError, OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
                 yield bot_dir.name, str(path), ContractError(f"{path}: {error}")
     if (state_root / "ledger.json").exists():
-        label = str(state_root / "ledger.json")
+        config_path = state_root / "ledger.json"
         try:
-            found = read_witnessed(state_root)
+            config = json.loads(config_path.read_text())
+            if type(config) is not dict or type(config.get("writers")) is not dict:
+                raise ContractError("ledger.json writers must be an object")
+            node_log = state_root / config["log"]
+            logs = [(None, node_log)] + [
+                (bot, path) for bot in sorted(config["writers"])
+                for path in sorted((node_log.with_suffix("") / identifier(bot)).glob("*.jsonl"))]
         except (ContractError, OSError, ValueError, KeyError, TypeError) as error:
-            found = {("?", None): ContractError(f"{label}: {error}")}
-        for (bot, stream), pairs in found.items():
-            where = f"{label}#{bot}" + (f"/{stream}" if stream is not None else "")
+            yield "?", str(config_path), ContractError(f"{config_path}: {error}")
+            return
+        for bot_slug, path in logs:
+            label = str(config_path if bot_slug is None else path)
             try:
-                if not isinstance(pairs, ContractError):
-                    verify_chain([event for event, _ in pairs], where)
-            except ContractError as error:
-                pairs = error
-            yield bot, where, pairs
+                found = read_witnessed(state_root, path, bot_slug)
+            except (ContractError, OSError, ValueError, KeyError, TypeError) as error:
+                found = {(bot_slug or "?", None): ContractError(f"{label}: {error}")}
+            for (bot, stream), pairs in found.items():
+                where = f"{label}#{bot}" + (f"/{stream}" if stream is not None else "")
+                try:
+                    if not isinstance(pairs, ContractError):
+                        verify_chain([event for event, _ in pairs], where)
+                except ContractError as error:
+                    pairs = error
+                yield bot, where, pairs
 
 
 def asks_in(bot, label, pairs, problems):
@@ -340,6 +361,8 @@ def answer(state_root, decision_id, verdict, *, sha256, ttl=3600, bot=None, cloc
     if not matches:
         raise ContractError(f"{decision_id} is not pending in any readable ledger")
     if len(matches) > 1:
+        if len({item["bot"] for item in matches}) == 1:
+            raise ContractError(f"{decision_id} is pending for several ledger histories; inspect pending --json; refusing an ambiguous answer")
         raise ContractError(f"{decision_id} is pending for several bots; name one with --bot")
     item = matches[0]
     if item["problem"]:

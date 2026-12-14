@@ -204,6 +204,71 @@ class ScheduledApprovalTests(unittest.TestCase):
                 self.assertEqual(items, [])
                 self.assertTrue(any(reason in p for p in problems), problems)
 
+    def domain_log(self, bot=BOT, domain="synthetic_sensor"):
+        path = self.root / "node" / bot / f"{domain}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        (self.root / "node.jsonl").replace(path)
+        return path
+
+    @unittest.skipUnless(importlib.util.find_spec("cryptography"), "ADR 004 node logs need cryptography")
+    def test_domain_logs_are_discovered_without_node_log(self):
+        req = self.ask()[0]
+        self.node_log(lambda e: {"event_json": canonical(e)}, (f"{BOT}.synthetic_sensor",))
+        path = self.domain_log()
+        items, problems = scheduled.scan(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual([i["request_sha256"] for i in items], [req.sha256])
+        self.assertTrue(items[0]["ledger"].startswith(str(path) + "#"))
+        self.assertFalse((self.root / "node.jsonl").exists())
+
+    @unittest.skipUnless(importlib.util.find_spec("cryptography"), "ADR 004 node logs need cryptography")
+    def test_tampered_domain_log_does_not_hide_healthy_log(self):
+        req = self.ask()[0]
+        self.node_log(lambda e: {"event_json": canonical(e)}, (f"{BOT}.synthetic_sensor",))
+        healthy = self.domain_log()
+        damaged = healthy.with_name("other_sensor.jsonl")
+        entries = [json.loads(line) for line in healthy.read_text().splitlines()]
+        entries[0]["sig"] = ""
+        damaged.write_text("\n".join(json.dumps(entry) for entry in entries) + "\n")
+        items, problems = scheduled.scan(self.root)
+        self.assertEqual([i["request_sha256"] for i in items], [req.sha256])
+        self.assertTrue(items[0]["ledger"].startswith(str(healthy) + "#"))
+        self.assertTrue(any("bad-signature" in problem and str(damaged) in problem for problem in problems))
+        healthy.unlink()
+        with self.assertRaisesRegex(ContractError, "not pending"):
+            self.answer(req.decision_id, "yes")
+
+    @unittest.skipUnless(importlib.util.find_spec("cryptography"), "ADR 004 node logs need cryptography")
+    def test_domain_log_writer_and_stream_must_match_path(self):
+        self.ask()
+        self.node_log(lambda e: {"event_json": canonical(e)}, (f"{BOT}.synthetic_sensor",))
+        path = self.domain_log(domain="other_sensor")
+        items, problems = scheduled.scan(self.root)
+        self.assertEqual(items, [])
+        self.assertTrue(any("stream does not match" in problem for problem in problems), problems)
+        config_path = self.root / "ledger.json"
+        config = json.loads(config_path.read_text())
+        config["writers"][BOT]["writer"] = "different-writer"
+        config_path.write_text(json.dumps(config))
+        path.rename(path.with_name("synthetic_sensor.jsonl"))
+        items, problems = scheduled.scan(self.root)
+        self.assertEqual(items, [])
+        self.assertTrue(any("writer does not match" in problem for problem in problems), problems)
+
+    @unittest.skipUnless(importlib.util.find_spec("cryptography"), "ADR 004 node logs need cryptography")
+    def test_node_and_domain_histories_stay_separate_and_ambiguous(self):
+        req = self.ask()[0]
+        self.node_log(lambda e: {"event_json": canonical(e)}, (f"{BOT}.synthetic_sensor",))
+        path = self.root / "node" / BOT / "synthetic_sensor.jsonl"
+        path.parent.mkdir(parents=True)
+        path.write_bytes((self.root / "node.jsonl").read_bytes())
+        items, problems = scheduled.scan(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual([i["decision_id"] for i in items], [req.decision_id, req.decision_id])
+        self.assertEqual(len({i["ledger"] for i in items}), 2)
+        with self.assertRaisesRegex(ContractError, "pending for several ledger histories"):
+            self.answer(req.decision_id, "yes", bot=BOT)
+
     def test_brief_never_shows_more_than_five(self):
         self.ask(7)
         out = io.StringIO()

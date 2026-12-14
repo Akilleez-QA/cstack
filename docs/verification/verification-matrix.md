@@ -92,7 +92,7 @@ The matrix does not embed pass counts. A mapped test shows the requirement is ex
 | CS-REQ-054 | T | `tests/test_fleet_mail.py`; `tests/test_fleet_mail_budget.py` | Uses a fake `gh`; no network | [STR-baseline](reports/STR-baseline.md) |
 | CS-REQ-055 | T | `tests/test_relay_outbox.py` | Several processes, torn tails | [STR-baseline](reports/STR-baseline.md) |
 | CS-REQ-087 | T | `tests/test_work_tree.py` | Scenario suite and seeded random walk checked against invariants I1, I2, I3, I4, I7, H1 and C2 after every step; temporary log files; MCP tests require the `cryptography` package | [STR-baseline](reports/STR-baseline.md) |
-| CS-REQ-056 | T | `tests/test_scheduled_approvals.py` | SQLite and witnessed node logs | [STR-baseline](reports/STR-baseline.md) |
+| CS-REQ-056 | T | `tests/test_scheduled_approvals.py`; `tests/test_mcp_driving_adapter.py::GoalTests.test_witnessed_ask_is_discovered_and_answered_by_host_cli` | SQLite, aggregate and per-domain witnessed logs; writer/stream binding, damaged-file isolation, duplicate-history refusal and a real MCP ask answered through the host CLI | [STR-baseline](reports/STR-baseline.md) covers prior cases; added regressions require the PR check run |
 | CS-REQ-057 | T | `tests/test_runtime_watch.py` | Byte and time identity after a watch | [STR-baseline](reports/STR-baseline.md) |
 | CS-REQ-058 | T | `tests/test_witness_watch.py` | Deadman boundaries | [STR-baseline](reports/STR-baseline.md) |
 | CS-REQ-059 | T | `tests/test_read_models.py`; `tests/test_read_models_cli.py` | Write impossibility checked by import and call inspection | [STR-baseline](reports/STR-baseline.md) |
